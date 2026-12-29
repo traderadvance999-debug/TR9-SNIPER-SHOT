@@ -2,305 +2,350 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Trading Terminal</title>
-<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TR9 SNIPER SHOT</title>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d16;color:#eaf0fa;font-family:Arial,sans-serif;overflow:hidden}
-.app{height:100dvh;display:flex;flex-direction:column;max-width:1200px;margin:auto}
-.top{height:52px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:7px;background:#101927;border-bottom:1px solid #263449}
-.selector{position:relative}
-.select-btn{background:#1b293b;color:white;border:1px solid #34445b;padding:10px 12px;border-radius:7px;font-weight:bold;font-size:13px}
-.balance{margin-left:auto;text-align:right;font-size:11px;color:#9caec5}
-.balance b{display:block;color:#20d99a;font-size:15px;margin-top:3px}
-.menu{display:none;position:absolute;top:43px;left:0;width:220px;max-height:65vh;overflow:auto;background:#142033;border:1px solid #40516a;border-radius:9px;z-index:20;padding:8px;box-shadow:0 10px 30px #000a}
-.menu.show{display:block}
-.menu h4{font-size:11px;color:#8fa6c4;margin:9px 5px}
-.menu button{width:100%;text-align:left;background:transparent;border:0;color:#e8f0fc;padding:11px 9px;border-radius:5px}
-.menu button:active,.menu button:hover{background:#263b55}
-.chart-area{position:relative;flex:1;min-height:120px;background:#080d16;overflow:hidden}
-#chart{position:absolute;inset:0}
-.watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:clamp(28px,8vw,70px);font-weight:900;letter-spacing:5px;color:#ffffff0a;z-index:1}
-.chart-note{position:absolute;top:8px;left:9px;font-size:10px;color:#8294ad;background:#101927bb;padding:5px 7px;border-radius:4px;z-index:2;pointer-events:none}
-.trade-panel{background:#101927;border-top:1px solid #263449;padding:9px;flex-shrink:0}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
-.field label{display:block;color:#8fa1ba;font-size:10px;margin:0 0 5px}
-.field input,.field select{width:100%;height:36px;background:#1b293b;color:white;border:1px solid #34445b;border-radius:6px;padding:0 8px;font-size:13px}
-.trade-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
-.trade-buttons button{height:44px;border:0;border-radius:7px;color:white;font-weight:bold;font-size:16px}
-.up{background:#08a878}.down{background:#e34b61}
-.stats{display:flex;justify-content:space-between;gap:5px;margin-top:9px;font-size:10px;color:#9aabc1;text-align:center}
-.stats b{display:block;color:white;font-size:13px;margin-top:3px}
-.history-toggle{width:100%;margin-top:9px;background:#1b293b;color:#dce8f8;border:1px solid #34445b;border-radius:6px;padding:8px}
-.history{display:none;max-height:180px;overflow:auto;margin-top:8px;background:#0b1320;border-radius:6px;padding:7px}
-.history.show{display:block}
-.history table{width:100%;font-size:10px;border-collapse:collapse}
-.history th,.history td{padding:7px 4px;border-bottom:1px solid #263449;text-align:left}
-.win{color:#20d99a}.loss{color:#ff657b}
-.notice{font-size:9px;color:#778ba5;text-align:center;margin-top:7px}
-@media(min-width:700px){
- .app{max-width:none}
- .trade-panel{padding:12px 18px}
- .controls{grid-template-columns:repeat(3,minmax(130px,1fr));max-width:650px}
- .trade-buttons{max-width:650px}
+body{
+ margin:0;background:#080d16;color:white;
+ font-family:Arial,sans-serif;
 }
+header{
+ height:55px;background:#101a29;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 12px;border-bottom:1px solid #263449;
+}
+.logo{font-weight:bold;color:#00dca0;font-size:17px}
+.balance{font-size:13px;color:#00e6a0}
+.controls{
+ display:flex;gap:7px;padding:9px;
+ background:#101a29;overflow-x:auto;
+}
+select,input,button{
+ background:#1b293b;color:white;
+ border:1px solid #34465d;border-radius:7px;
+ padding:10px;font-size:13px;
+}
+#chart{height:55vh;min-height:320px;width:100%}
+.watermark{
+ position:absolute;top:42%;left:50%;
+ transform:translate(-50%,-50%);
+ color:rgba(255,255,255,.06);
+ font-size:30px;font-weight:bold;
+ pointer-events:none;z-index:3;
+}
+.chart-area{position:relative}
+.panel{
+ background:#101a29;margin:10px;padding:13px;
+ border-radius:12px;border:1px solid #263449;
+}
+.row{display:flex;gap:8px;margin:8px 0}
+.row>*{flex:1;min-width:0}
+button{cursor:pointer;font-weight:bold}
+.up{background:#087e59;border:0}
+.down{background:#b82d45;border:0}
+.timer{
+ font-size:34px;font-weight:bold;text-align:center;
+ color:#00e6a0;margin:10px;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:8px;margin-top:10px
+}
+.stat{
+ background:#1a293b;padding:12px;border-radius:8px;
+ font-size:12px;color:#aebbd0
+}
+.stat strong{display:block;color:white;font-size:17px;margin-top:5px}
+#message{font-size:13px;color:#ffce67;text-align:center;margin:8px}
+#history{font-size:12px;line-height:1.8}
+.small{font-size:11px;color:#9eacc0}
 </style>
 </head>
+
 <body>
-<div class="app">
- <div class="top">
-  <div class="selector">
-   <button class="select-btn" id="pairBtn">EUR/USD ▾</button>
-   <div class="menu" id="pairMenu">
-    <h4>FOREX</h4>
-    <div id="forexList"></div>
-    <h4>METALS</h4>
-    <div id="metalList"></div>
-    <h4>CRYPTO</h4>
-    <div id="cryptoList"></div>
-    <h4>INDICES</h4>
-    <div id="indexList"></div>
-   </div>
-  </div>
-  <div class="selector">
-   <button class="select-btn" id="tfBtn">M1 ▾</button>
-   <div class="menu" id="tfMenu">
-    <div id="tfList"></div>
-   </div>
-  </div>
-  <div class="balance">DEMO BALANCE<b id="balance">$10,000.00</b></div>
+
+<header>
+ <div class="logo">TR9 SNIPER SHOT</div>
+ <div class="balance">BALANCE: $<span id="balance">10000.00</span></div>
+</header>
+
+<div class="controls">
+ <select id="pair">
+  <option value="FX:EURUSD">EUR/USD</option>
+  <option value="FX:GBPUSD">GBP/USD</option>
+  <option value="FX:USDJPY">USD/JPY</option>
+  <option value="FX:AUDUSD">AUD/USD</option>
+  <option value="FX:USDCAD">USD/CAD</option>
+  <option value="FX:USDCHF">USD/CHF</option>
+  <option value="FX:NZDUSD">NZD/USD</option>
+  <option value="FX:EURJPY">EUR/JPY</option>
+  <option value="OANDA:XAUUSD">XAU/USD</option>
+  <option value="OANDA:XAGUSD">XAG/USD</option>
+  <option value="BINANCE:BTCUSDT">BTC/USD</option>
+  <option value="BINANCE:ETHUSDT">ETH/USD</option>
+  <option value="NASDAQ:NDX">US100</option>
+  <option value="SP:SPX">US500</option>
+  <option value="DJ:DJI">US30</option>
+ </select>
+
+ <select id="timeframe">
+  <option value="1">M1</option>
+  <option value="5">M5</option>
+  <option value="15">M15</option>
+  <option value="30">M30</option>
+  <option value="60">H1</option>
+  <option value="240">H4</option>
+  <option value="D">D1</option>
+ </select>
+</div>
+
+<div class="chart-area">
+ <div id="chart"></div>
+ <div class="watermark">TRADER ARIYAN</div>
+</div>
+
+<div class="panel">
+ <div style="text-align:center;font-weight:bold">
+  DEMO TRADING
  </div>
 
- <div class="chart-area">
-  <div id="chart"></div>
-  <div class="watermark">TRADER ARIYAN</div>
-  <div class="chart-note">SIMULATED DEMO MARKET</div>
+ <div class="row">
+  <input id="investment" type="number" value="10" min="1" placeholder="Investment ($)">
+  <select id="expiry">
+   <option value="10">10 Seconds</option>
+   <option value="15">15 Seconds</option>
+   <option value="30">30 Seconds</option>
+   <option value="45">45 Seconds</option>
+   <option value="60" selected>1 Minute</option>
+   <option value="120">2 Minutes</option>
+  </select>
  </div>
 
- <div class="trade-panel">
-  <div class="controls">
-   <div class="field">
-    <label>INVESTMENT ($)</label>
-    <input id="amount" type="number" min="1" max="10000" value="100">
-   </div>
-   <div class="field">
-    <label>EXPIRY</label>
-    <select id="expiry">
-     <option value="1">1 Minute</option>
-     <option value="2">2 Minutes</option>
-     <option value="5">5 Minutes</option>
-     <option value="15">15 Minutes</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>PAYOUT</label>
-    <select id="payout">
-     <option value="80">80%</option>
-     <option value="85" selected>85%</option>
-     <option value="90">90%</option>
-    </select>
-   </div>
-  </div>
+ <div class="row">
+  <input id="entry" type="number" step="any"
+   placeholder="Entry price (read from chart)">
+  <input id="exit" type="number" step="any"
+   placeholder="Exit price (after expiry)">
+ </div>
 
-  <div class="trade-buttons">
-   <button class="up" onclick="openTrade('UP')">▲ UP</button>
-   <button class="down" onclick="openTrade('DOWN')">▼ DOWN</button>
-  </div>
+ <div class="row">
+  <select id="payout">
+   <option value="80">80% Payout</option>
+   <option value="85" selected>85% Payout</option>
+   <option value="90">90% Payout</option>
+  </select>
+  <button onclick="resetExit()">RESET EXIT</button>
+ </div>
 
-  <div class="stats">
-   <div>OPEN<b id="openCount">0</b></div>
-   <div>WINS<b id="wins">0</b></div>
-   <div>LOSSES<b id="losses">0</b></div>
-   <div>NET PROFIT<b id="profit">$0.00</b></div>
-  </div>
+ <div class="timer" id="timer">00:00</div>
+ <div id="message">Enter Entry Price, then choose UP or DOWN.</div>
 
-  <button class="history-toggle" onclick="toggleHistory()">TRADE HISTORY ▾</button>
-  <div class="history" id="history">
-   <table>
-    <thead><tr><th>PAIR</th><th>TYPE</th><th>ENTRY</th><th>RESULT</th><th>P/L</th></tr></thead>
-    <tbody id="historyBody"></tbody>
-   </table>
+ <div class="row">
+  <button class="up" onclick="startTrade('UP')">▲ UP</button>
+  <button class="down" onclick="startTrade('DOWN')">▼ DOWN</button>
+ </div>
+
+ <div id="settlement" style="display:none">
+  <button style="width:100%;background:#245b91"
+   onclick="settleTrade()">SETTLE DEMO TRADE</button>
+  <div class="small" style="margin-top:7px">
+   Enter the expiry price shown on the chart to calculate the result.
   </div>
-  <div class="notice">Demo simulation only • No real market feed or broker orders</div>
+ </div>
+
+ <div class="stats">
+  <div class="stat">OPEN TRADES<strong id="open">0</strong></div>
+  <div class="stat">WINS<strong id="wins">0</strong></div>
+  <div class="stat">LOSSES<strong id="losses">0</strong></div>
+  <div class="stat">NET PROFIT<strong id="profit">$0.00</strong></div>
  </div>
 </div>
 
+<div class="panel">
+ <b>TRADE HISTORY</b>
+ <div id="history">No trades yet.</div>
+</div>
+
 <script>
-const groups={
- forex:['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','USD/CHF','NZD/USD','EUR/JPY','GBP/JPY','EUR/GBP'],
- metal:['GOLD / XAUUSD','SILVER / XAGUSD'],
- crypto:['BTC/USD','ETH/USD'],
- index:['US100','US500','US30']
-};
-const timeframes=[
- {name:'M1',sec:60},{name:'M5',sec:300},{name:'M15',sec:900},
- {name:'M30',sec:1800},{name:'H1',sec:3600},{name:'H4',sec:14400},{name:'D1',sec:86400}
-];
-let pair='EUR/USD',tf=timeframes[0],balance=10000,wins=0,losses=0,net=0;
-let candles=[],trades=[],history=[],markers=[],priceLines=[];
-let price=1.08500,chart,series,resizeObserver;
+let balance=10000;
+let wins=0,losses=0,net=0;
+let trade=null;
+let timerInterval=null;
+let chartWidget=null;
+
 const $=id=>document.getElementById(id);
 
-function basePrice(p){
- if(p.includes('JPY'))return 150;
- if(p.includes('GOLD'))return 2650;
- if(p.includes('SILVER'))return 30;
- if(p.includes('BTC'))return 90000;
- if(p.includes('ETH'))return 3000;
- if(p.includes('US'))return 5000;
- return 1.08;
+function loadChart(){
+ const symbol=$("pair").value;
+ const interval=$("timeframe").value;
+
+ $("chart").innerHTML="";
+
+ chartWidget=new TradingView.widget({
+  autosize:true,
+  symbol:symbol,
+  interval:interval,
+  timezone:"Asia/Dhaka",
+  theme:"dark",
+  style:"1",
+  locale:"en",
+  enable_publishing:false,
+  hide_top_toolbar:false,
+  hide_legend:false,
+  allow_symbol_change:false,
+  save_image:false,
+  container_id:"chart"
+ });
 }
-function randomStep(){
- const scale=pair.includes('JPY')?0.025:pair.includes('GOLD')?1.8:pair.includes('BTC')?70:pair.includes('ETH')?5:pair.includes('US')?4:0.00035;
- return (Math.random()-.49)*scale;
+
+$("pair").addEventListener("change",loadChart);
+$("timeframe").addEventListener("change",loadChart);
+
+function updateBalance(){
+ $("balance").textContent=balance.toFixed(2);
+ $("wins").textContent=wins;
+ $("losses").textContent=losses;
+ $("profit").textContent="$"+net.toFixed(2);
+ $("open").textContent=trade && !trade.expired ? 1 : 0;
 }
-function roundTime(t){return Math.floor(t/tf.sec)*tf.sec}
-function formatPrice(v){
- return v.toFixed(pair.includes('JPY')?3:pair.includes('GOLD')||pair.includes('SILVER')?2:pair.includes('BTC')||pair.includes('ETH')?2:5)
-}
-function generateInitial(){
- const now=roundTime(Math.floor(Date.now()/1000));
- let p=basePrice(pair);
- candles=[];
- for(let i=100;i>=0;i--){
-  const t=now-i*tf.sec;
-  let o=p;
-  p+=randomStep();
-  candles.push({time:t,open:o,high:Math.max(o,p)+Math.abs(randomStep())*.3,low:Math.min(o,p)-Math.abs(randomStep())*.3,close:p});
+
+function startTrade(direction){
+ if(trade && !trade.expired){
+  alert("একটি ট্রেড ইতিমধ্যে চলছে!");
+  return;
  }
- price=p;
- series.setData(candles);
-}
-function initChart(){
- const el=$('chart');
- chart=LightweightCharts.createChart(el,{
-  width:el.clientWidth,height:el.clientHeight,
-  layout:{background:{color:'#080d16'},textColor:'#9caec5'},
-  grid:{vertLines:{color:'#172233'},horzLines:{color:'#172233'}},
-  rightPriceScale:{borderColor:'#29384d'},
-  timeScale:{borderColor:'#29384d',timeVisible:true,secondsVisible:false},
-  crosshair:{mode:0}
- });
- series=chart.addCandlestickSeries({
-  upColor:'#08bd8b',downColor:'#ef5268',
-  borderUpColor:'#08bd8b',borderDownColor:'#ef5268',
-  wickUpColor:'#08bd8b',wickDownColor:'#ef5268'
- });
- resizeObserver=new ResizeObserver(()=>{
-  chart.applyOptions({width:el.clientWidth,height:el.clientHeight});
- });
- resizeObserver.observe(el);
- generateInitial();
-}
-function setPair(p){
- pair=p;$('pairBtn').textContent=p+' ▾';
- priceLines.forEach(line=>{try{series.removePriceLine(line)}catch(e){}});
- priceLines=[];trades=[];
- $('pairMenu').classList.remove('show');
- generateInitial();refreshMarkers();updateStats();
-}
-function setTimeframe(t){
- tf=t;$('tfBtn').textContent=t.name+' ▾';
- $('tfMenu').classList.remove('show');
- generateInitial();refreshMarkers();
-}
-function fillMenus(){
- for(const [key,items] of Object.entries(groups)){
-  const target=$(key+'List');
-  items.forEach(p=>{
-   const b=document.createElement('button');b.textContent=p;
-   b.onclick=()=>setPair(p);target.appendChild(b);
-  });
+
+ const amount=Number($("investment").value);
+ const entry=Number($("entry").value);
+ const seconds=Number($("expiry").value);
+
+ if(!amount || amount<=0 || amount>balance){
+  alert("সঠিক Investment লিখুন।");
+  return;
  }
- timeframes.forEach(t=>{
-  const b=document.createElement('button');b.textContent=t.name;
-  b.onclick=()=>setTimeframe(t);$('tfList').appendChild(b);
- });
-}
-$('pairBtn').onclick=()=>{$('tfMenu').classList.remove('show');$('pairMenu').classList.toggle('show')};
-$('tfBtn').onclick=()=>{$('pairMenu').classList.remove('show');$('tfMenu').classList.toggle('show')};
-function toggleHistory(){$('history').classList.toggle('show')}
-function refreshMarkers(){
- markers=[];
- trades.forEach(t=>{
-  markers.push({time:t.entryTime,position:t.direction==='UP'?'belowBar':'aboveBar',
-   color:t.direction==='UP'?'#08d69a':'#ff6178',
-   shape:t.direction==='UP'?'arrowUp':'arrowDown',
-   text:t.direction+' ENTRY'});
-  if(t.done&&t.expiryTime){
-   markers.push({time:t.expiryTime,position:'aboveBar',color:t.result==='WIN'?'#08d69a':'#ff6178',
-    shape:'circle',text:t.result});
-  }
- });
- markers.sort((a,b)=>a.time-b.time);
- series.setMarkers(markers);
-}
-function updateStats(){
- $('balance').textContent='$'+balance.toFixed(2);
- $('openCount').textContent=trades.filter(t=>!t.done).length;
- $('wins').textContent=wins;$('losses').textContent=losses;
- $('profit').textContent=(net<0?'-$':'$')+Math.abs(net).toFixed(2);
-}
-function openTrade(direction){
- const amount=Number($('amount').value);
- if(!Number.isFinite(amount)||amount<=0||amount>balance){alert('Enter a valid investment within your demo balance.');return}
- const now=roundTime(Math.floor(Date.now()/1000));
- const entry=price;
- const duration=Number($('expiry').value)*60;
- const t={
-  id:Date.now()+Math.random(),pair,direction,amount,
-  payout:Number($('payout').value),entry,entryTime:now,
-  expiryAt:Date.now()+duration*1000,done:false
+
+ if(!entry || entry<=0){
+  alert("চার্ট দেখে Entry Price লিখুন।");
+  return;
+ }
+
+ balance-=amount;
+
+ trade={
+  direction,
+  amount,
+  entry,
+  seconds,
+  endTime:Date.now()+seconds*1000,
+  expired:false
  };
- balance-=amount;trades.push(t);
- const line=series.createPriceLine({price:entry,color:direction==='UP'?'#08d69a':'#ff6178',
-  lineWidth:1,lineStyle:2,axisLabelVisible:true,title:direction+' ENTRY'});
- priceLines.push(line);
- refreshMarkers();updateStats();
+
+ $("exit").value="";
+ $("settlement").style.display="none";
+ $("message").textContent=direction+" TRADE ACTIVE";
+ $("message").style.color="#00e6a0";
+
+ updateBalance();
+ runTimer();
 }
-function finishTrade(t){
- t.done=true;t.expiry=price;
- t.expiryTime=roundTime(Math.floor(Date.now()/1000));
- if(t.direction==='UP'&&t.expiry>t.entry){
-  t.result='WIN';t.pnl=t.amount*t.payout/100;
-  balance+=t.amount+t.pnl;wins++;net+=t.pnl;
- }else if(t.direction==='DOWN'&&t.expiry<t.entry){
-  t.result='WIN';t.pnl=t.amount*t.payout/100;
-  balance+=t.amount+t.pnl;wins++;net+=t.pnl;
- }else if(t.expiry===t.entry){
-  t.result='REFUND';t.pnl=0;balance+=t.amount;
- }else{
-  t.result='LOSS';t.pnl=-t.amount;losses++;net-=t.amount;
+
+function runTimer(){
+ clearInterval(timerInterval);
+
+ function tick(){
+  if(!trade || trade.expired)return;
+
+  let remaining=Math.max(
+   0,Math.ceil((trade.endTime-Date.now())/1000)
+  );
+
+  let min=Math.floor(remaining/60);
+  let sec=remaining%60;
+
+  $("timer").textContent=
+   String(min).padStart(2,"0")+":"+
+   String(sec).padStart(2,"0");
+
+  if(remaining<=0){
+   clearInterval(timerInterval);
+   trade.expired=true;
+   $("timer").textContent="EXPIRED";
+   $("message").textContent=
+    "সময় শেষ! Chart থেকে Exit Price লিখে Settle করুন।";
+   $("message").style.color="#ffce67";
+   $("settlement").style.display="block";
+   updateBalance();
+  }
  }
- history.unshift(t);
- renderHistory();refreshMarkers();updateStats();
+
+ tick();
+ timerInterval=setInterval(tick,250);
 }
-function renderHistory(){
- $('historyBody').innerHTML=history.slice(0,50).map(t=>
- `<tr><td>${t.pair}</td><td>${t.direction}</td><td>${formatPrice(t.entry)}</td>
- <td class="${t.result==='WIN'?'win':t.result==='LOSS'?'loss':''}">${t.result}</td>
- <td class="${t.pnl>=0?'win':'loss'}">${t.pnl>=0?'+':''}$${t.pnl.toFixed(2)}</td></tr>`
- ).join('');
-}
-function tick(){
- const now=roundTime(Math.floor(Date.now()/1000));
- const last=candles[candles.length-1];
- if(now>last.time){
-  const o=price;price+=randomStep();
-  candles.push({time:now,open:o,high:Math.max(o,price),low:Math.min(o,price),close:price});
-  if(candles.length>300)candles.shift();
- }else{
-  price+=randomStep();
-  last.close=price;last.high=Math.max(last.high,price);last.low=Math.min(last.low,price);
+
+function settleTrade(){
+ if(!trade || !trade.expired)return;
+
+ const exit=Number($("exit").value);
+
+ if(!exit || exit<=0){
+  alert("সঠিক Exit Price লিখুন।");
+  return;
  }
- series.update(candles[candles.length-1]);
- trades.filter(t=>!t.done&&Date.now()>=t.expiryAt).forEach(finishTrade);
+
+ const t=trade;
+ const payout=Number($("payout").value)/100;
+
+ let won=false;
+
+ if(t.direction==="UP" && exit>t.entry)won=true;
+ if(t.direction==="DOWN" && exit<t.entry)won=true;
+
+ let result;
+
+ if(exit===t.entry){
+  balance+=t.amount;
+  result="DRAW";
+ }else if(won){
+  let gain=t.amount*payout;
+  balance+=t.amount+gain;
+  net+=gain;
+  wins++;
+  result="WIN +$"+gain.toFixed(2);
+ }else{
+  net-=t.amount;
+  losses++;
+  result="LOSS -$"+t.amount.toFixed(2);
+ }
+
+ $("message").textContent="TRADE CLOSED: "+result;
+ $("message").style.color=won?"#00e6a0":"#ff526b";
+
+ const history=$("history");
+ if(history.textContent==="No trades yet.")history.innerHTML="";
+
+ const item=document.createElement("div");
+ item.textContent=
+  t.direction+" | "+t.amount+"$ | Entry: "+t.entry+
+  " | Exit: "+exit+" | "+result;
+ history.prepend(item);
+
+ trade=null;
+ $("settlement").style.display="none";
+ $("timer").textContent="00:00";
+ updateBalance();
 }
-fillMenus();
-initChart();
-updateStats();
-setInterval(tick,1000);
+
+function resetExit(){
+ $("exit").value="";
+}
+
+loadChart();
+updateBalance();
 </script>
+
 </body>
 </html>
