@@ -3,298 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TR9 SNIPER SHOT</title>
-
-<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
-
+<title>TR9 SNIPER SHOT V4</title>
+<script src="https://s3.tradingview.com/tv.js"></script>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080d16;color:#fff;
- font-family:Arial,sans-serif
+body{margin:0;background:#080e18;color:#eaf0fa;font-family:Arial,sans-serif}
+header{height:58px;background:#101a29;border-bottom:1px solid #26384f;
+display:flex;align-items:center;justify-content:space-between;padding:0 13px}
+.logo{font-weight:900;color:#00e6a0;font-size:19px}
+.balance{font-size:13px;color:#00e6a0;font-weight:bold}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:6px;padding:11px}
+.layout{display:grid;grid-template-columns:175px minmax(0,1fr) 225px;gap:10px;padding:10px;max-width:1600px;margin:auto}
+.panel{background:#101a29;border:1px solid #25364d;border-radius:9px;padding:12px;min-width:0}
+.heading{font-size:13px;font-weight:bold;color:#aebdd1;margin-bottom:12px}
+.asset{display:flex;justify-content:space-between;padding:12px 7px;
+border-bottom:1px solid #26364b;font-size:13px;cursor:pointer}
+.asset.active{background:#1b3040;color:#00e6a0;border-radius:5px}
+.muted{color:#8192aa;font-size:12px}
+.charttop{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+select,input{background:#091321;color:white;border:1px solid #30425a;border-radius:6px;padding:11px;width:100%;outline:none}
+#chart{height:390px;position:relative;background:#091321;border-radius:7px;overflow:hidden}
+.watermark{position:absolute;z-index:3;top:45%;left:50%;transform:translate(-50%,-50%);
+font-size:clamp(20px,4vw,40px);font-weight:900;letter-spacing:4px;
+color:#ffffff12;pointer-events:none;white-space:nowrap}
+.tradingview-widget-container{height:100%;width:100%}
+.tradingview-widget-container iframe{height:100%!important}
+.field{margin:14px 0}
+.field label{font-size:12px;color:#aebdd1;display:block;margin-bottom:7px}
+.tradebtn{width:100%;font-size:16px;font-weight:900;color:white;padding:16px;margin-top:9px}
+.up{background:#00ad78}.down{background:#e64c61}
+.payout{background:#17283a;padding:12px;border-radius:7px;text-align:center;margin-top:12px}
+.payout strong{color:#00e6a0;font-size:20px}
+.bottom{padding:0 10px 12px;max-width:1600px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{background:#101a29;border:1px solid #25364d;padding:12px;border-radius:8px}
+.stat small{color:#8192aa}
+.stat b{display:block;margin-top:7px;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:11px 6px;border-bottom:1px solid #29384c}
+th{color:#91a3bc}
+footer{text-align:center;padding:15px;color:#667890;font-size:11px}
+@media(max-width:800px){
+.layout{grid-template-columns:1fr 1fr}
+.assets{grid-column:1/-1}
+.center{grid-column:1/-1;grid-row:1}
+.right{grid-column:1/-1}
+#chart{height:350px}
 }
-header{
- padding:17px;background:#101b2b;
- border-bottom:1px solid #263950;
- display:flex;justify-content:space-between;
- align-items:center
-}
-.logo{color:#00e6a0;font-weight:bold;font-size:20px}
-.status{color:#00e6a0;font-size:11px}
-main{padding:13px;max-width:1200px;margin:auto}
-h3{font-size:14px;margin:15px 0}
-select,button{
- background:#17263a;color:white;
- border:1px solid #30445c;
- padding:10px 13px;border-radius:7px
-}
-.controls{
- display:flex;gap:8px;overflow-x:auto;
- padding:5px 0 12px
-}
-button{white-space:nowrap}
-button.active{
- background:#007d60;border-color:#00e6a0
-}
-.market-grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:9px
-}
-.market{
- padding:13px;background:#111d2e;
- border:1px solid #283a50;
- border-radius:9px;color:#fff;text-align:left
-}
-.market small{
- display:block;color:#00e6a0;margin-top:7px
-}
-.chart-card{
- margin-top:18px;background:#101b2b;
- border:1px solid #283b52;
- border-radius:11px;padding:12px
-}
-.chart-info{
- display:flex;justify-content:space-between;
- align-items:center;gap:8px;flex-wrap:wrap
-}
-#symbolTitle{font-size:16px;font-weight:bold}
-#chartStatus{font-size:10px;color:#ffc65a}
-.timeframes{
- display:flex;gap:6px;overflow-x:auto;
- margin:14px 0
-}
-.chart-wrap{
- height:390px;position:relative;
- overflow:hidden;background:#080f1b;
- border-radius:7px
-}
-#chart{height:100%;width:100%;position:relative;z-index:1}
-.watermark{
- position:absolute;inset:0;z-index:0;
- display:flex;align-items:center;
- justify-content:center;flex-direction:column;
- pointer-events:none;user-select:none
-}
-.watermark strong{
- font-size:clamp(32px,9vw,65px);
- color:rgba(110,145,180,.13);
- font-weight:900;letter-spacing:3px
-}
-.watermark span{
- font-size:13px;color:rgba(110,145,180,.15);
- letter-spacing:7px
-}
-.note{
- color:#8da0b8;font-size:11px;
- line-height:1.6;margin-top:12px
-}
-footer{
- text-align:center;padding:22px;
- color:#667b95;font-size:11px
-}
-@media(min-width:650px){
- .market-grid{grid-template-columns:repeat(4,1fr)}
- .chart-wrap{height:520px}
+@media(max-width:420px){
+.layout{gap:7px;padding:7px}
+.panel{padding:9px}
+#chart{height:300px}
+.stats{gap:5px}
+.stat{padding:8px}
 }
 </style>
 </head>
-
 <body>
 <header>
  <div class="logo">TR9 SNIPER SHOT</div>
- <div class="status">● CUSTOM CHART</div>
+ <div class="balance">DEMO $<span id="balance">10000.00</span></div>
 </header>
 
-<main>
- <h3>MARKET CATEGORY</h3>
- <div class="controls" id="categories">
-  <button class="active" data-cat="forex">Forex</button>
-  <button data-cat="gold">Gold</button>
-  <button data-cat="crypto">Crypto</button>
-  <button data-cat="indices">Indices</button>
- </div>
-
- <h3>MARKET WATCH</h3>
- <div class="market-grid" id="markets"></div>
-
- <section class="chart-card">
-  <div class="chart-info">
-   <div id="symbolTitle">EUR/USD</div>
-   <div id="chartStatus">SAMPLE DATA · API NOT CONNECTED</div>
-  </div>
-
-  <div class="timeframes" id="timeframes">
-   <button class="active" data-tf="1">M1</button>
-   <button data-tf="5">M5</button>
-   <button data-tf="15">M15</button>
-   <button data-tf="30">M30</button>
-   <button data-tf="60">H1</button>
-   <button data-tf="240">H4</button>
-   <button data-tf="1440">D1</button>
-  </div>
-
-  <div class="chart-wrap">
-   <div class="watermark">
-    <strong>TRADER</strong>
-    <strong>ARIYAN</strong>
-    <span>TR9 SNIPER SHOT</span>
-   </div>
-   <div id="chart"></div>
-  </div>
-
-  <p class="note">
-   This is a custom candlestick chart with illustrative
-   sample candles. Real-time market feed is not connected yet.
-  </p>
+<div class="layout">
+ <section class="panel assets">
+  <div class="heading">MARKET ASSETS</div>
+  <div class="asset active" onclick="changeAsset('FX:EURUSD',this)">EUR/USD <span>Forex</span></div>
+  <div class="asset" onclick="changeAsset('FX:GBPUSD',this)">GBP/USD <span>Forex</span></div>
+  <div class="asset" onclick="changeAsset('OANDA:XAUUSD',this)">GOLD <span>Metal</span></div>
+  <div class="asset" onclick="changeAsset('BINANCE:BTCUSDT',this)">BTC/USD <span>Crypto</span></div>
+  <div class="asset" onclick="changeAsset('BINANCE:ETHUSDT',this)">ETH/USD <span>Crypto</span></div>
+  <p class="muted">Live market symbols only. Availability depends on data provider.</p>
  </section>
-</main>
 
-<footer>
- TR9 SNIPER SHOT © 2026<br>
- POWERED BY TRADER ARIYAN
-</footer>
+ <section class="panel center">
+  <div class="charttop">
+   <b id="symbolName">EUR/USD</b>
+   <select id="timeframe" onchange="changeTimeframe()">
+    <option value="1">M1</option><option value="5">M5</option>
+    <option value="15">M15</option><option value="30">M30</option>
+    <option value="60">H1</option><option value="240">H4</option>
+    <option value="D">D1</option>
+   </select>
+  </div>
+  <div id="chart">
+   <div class="watermark">TRADER ARIYAN</div>
+   <div id="tv_chart" class="tradingview-widget-container"></div>
+  </div>
+  <p class="muted">TradingView chart • Demo orders are simulated separately.</p>
+ </section>
+
+ <section class="panel right">
+  <div class="heading">BINARY TRADING</div>
+  <div class="field">
+   <label>INVESTMENT ($)</label>
+   <input id="amount" type="number" value="10" min="1" step="1">
+  </div>
+  <div class="field">
+   <label>EXPIRY TIME</label>
+   <select id="expiry">
+    <option value="60">1 Minute</option>
+    <option value="120">2 Minutes</option>
+    <option value="300">5 Minutes</option>
+    <option value="900">15 Minutes</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>DEMO PAYOUT</label>
+   <select id="payoutRate">
+    <option value="80">80%</option>
+    <option value="85">85%</option>
+    <option value="90" selected>90%</option>
+   </select>
+  </div>
+  <div class="payout">
+   <div class="muted">POTENTIAL PROFIT</div>
+   <strong id="potential">$9.00</strong>
+  </div>
+  <button class="tradebtn up" onclick="openTrade('UP')">▲ UP</button>
+  <button class="tradebtn down" onclick="openTrade('DOWN')">▼ DOWN</button>
+  <p class="muted">Simulation only. No real orders or broker connection.</p>
+ </section>
+</div>
+
+<div class="bottom">
+ <div class="stats">
+  <div class="stat"><small>OPEN TRADES</small><b id="openCount">0</b></div>
+  <div class="stat"><small>WINS</small><b id="wins">0</b></div>
+  <div class="stat"><small>LOSSES</small><b id="losses">0</b></div>
+ </div>
+ <section class="panel">
+  <div class="heading">TRADE HISTORY</div>
+  <div style="overflow-x:auto">
+   <table>
+    <thead><tr><th>ASSET</th><th>TYPE</th><th>AMOUNT</th><th>RESULT</th></tr></thead>
+    <tbody id="history"><tr><td colspan="4" class="muted">No trades yet</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+ <section class="panel" style="margin-top:10px">
+  <div class="heading">SIGNAL CENTER</div>
+  <div class="muted">Live Signal: Waiting for connection</div>
+  <div class="muted" style="margin-top:8px">Future Signal: Waiting for connection</div>
+ </section>
+</div>
+<footer>TR9 SNIPER SHOT V4 • POWERED BY TRADER ARIYAN • DEMO MODE ONLY</footer>
 
 <script>
-const assets={
- forex:[
-  ["EUR/USD",1.17],["GBP/USD",1.34],
-  ["USD/JPY",156],["AUD/USD",0.67],
-  ["USD/CAD",1.37],["EUR/JPY",183]
- ],
- gold:[["XAU/USD",4300],["XAG/USD",70]],
- crypto:[
-  ["BTC/USD",90000],["ETH/USD",3000],
-  ["SOL/USD",130],["BNB/USD",600]
- ],
- indices:[
-  ["NASDAQ",24000],["S&P 500",6800],
-  ["DOW JONES",48000],["DAX",24000]
- ]
-};
+let balance=10000,wins=0,losses=0,open=0;
+let currentSymbol='FX:EURUSD';
+let currentName='EUR/USD';
+let trades=[];
 
-let selected={name:"EUR/USD",price:1.17};
-let timeframe=1;
-let chart,candleSeries;
-
-function initChart(){
- const el=document.getElementById("chart");
-
- chart=LightweightCharts.createChart(el,{
-  width:el.clientWidth,
-  height:el.clientHeight,
-  layout:{
-   background:{color:"#080f1b"},
-   textColor:"#a8b8ca"
-  },
-  grid:{
-   vertLines:{color:"#172438"},
-   horzLines:{color:"#172438"}
-  },
-  rightPriceScale:{borderColor:"#263950"},
-  timeScale:{
-   borderColor:"#263950",
-   timeVisible:true,
-   secondsVisible:false
-  },
-  crosshair:{mode:0},
-  handleScroll:true,
-  handleScale:true
+function loadChart(){
+ const tf=document.getElementById('timeframe').value;
+ document.getElementById('tv_chart').innerHTML='';
+ new TradingView.widget({
+  autosize:true,
+  symbol:currentSymbol,
+  interval:tf,
+  timezone:'Asia/Dhaka',
+  theme:'dark',
+  style:'1',
+  locale:'en',
+  enable_publishing:false,
+  allow_symbol_change:false,
+  hide_top_toolbar:false,
+  hide_legend:false,
+  save_image:false,
+  container_id:'tv_chart'
  });
-
- candleSeries=chart.addCandlestickSeries({
-  upColor:"#00d69a",
-  downColor:"#ff5265",
-  borderUpColor:"#00d69a",
-  borderDownColor:"#ff5265",
-  wickUpColor:"#00d69a",
-  wickDownColor:"#ff5265"
- });
-
- window.addEventListener("resize",()=>{
-  if(chart) chart.applyOptions({
-   width:el.clientWidth,
-   height:el.clientHeight
-  });
- });
-
- loadSample();
 }
+function changeAsset(symbol,el){
+ currentSymbol=symbol;
+ currentName=el.innerText.split(' ')[0];
+ document.getElementById('symbolName').innerText=currentName;
+ document.querySelectorAll('.asset').forEach(x=>x.classList.remove('active'));
+ el.classList.add('active');
+ loadChart();
+}
+function changeTimeframe(){loadChart()}
 
-function loadSample(){
- const data=[];
- let price=selected.price;
- const now=Math.floor(Date.now()/1000);
- const seconds=timeframe*60;
+function updatePotential(){
+ const a=Number(document.getElementById('amount').value)||0;
+ const p=Number(document.getElementById('payoutRate').value)||0;
+ document.getElementById('potential').innerText='$'+(a*p/100).toFixed(2);
+}
+document.getElementById('amount').addEventListener('input',updatePotential);
+document.getElementById('payoutRate').addEventListener('change',updatePotential);
 
- for(let i=99;i>=0;i--){
-  const open=price;
-  const change=(Math.random()-.49)*price*.001;
-  const close=open+change;
-  const high=Math.max(open,close)+Math.random()*price*.0003;
-  const low=Math.min(open,close)-Math.random()*price*.0003;
-
-  data.push({
-   time:Math.floor((now-i*seconds)/seconds)*seconds,
-   open,high,low,close
-  });
-  price=close;
+function openTrade(direction){
+ const amount=Number(document.getElementById('amount').value);
+ const expiry=Number(document.getElementById('expiry').value);
+ if(!Number.isFinite(amount)||amount<1||amount>balance){
+  alert('Enter a valid amount within your demo balance.');
+  return;
  }
-
- candleSeries.setData(data);
- chart.timeScale().fitContent();
-}
-
-function showCategory(cat){
- const area=document.getElementById("markets");
- area.innerHTML="";
-
- assets[cat].forEach(item=>{
-  const btn=document.createElement("button");
-  btn.className="market";
-
-  const name=document.createElement("b");
-  name.textContent=item[0];
-
-  const info=document.createElement("small");
-  info.textContent="SELECT MARKET";
-
-  btn.append(name,info);
-  btn.onclick=()=>{
-   selected={name:item[0],price:item[1]};
-   document.getElementById("symbolTitle").textContent=item[0];
-   loadSample();
-  };
-  area.appendChild(btn);
- });
-
- selected={name:assets[cat][0][0],price:assets[cat][0][1]};
- document.getElementById("symbolTitle").textContent=selected.name;
- if(candleSeries) loadSample();
-}
-
-document.querySelectorAll("#categories button").forEach(btn=>{
- btn.onclick=()=>{
-  document.querySelectorAll("#categories button")
-   .forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  showCategory(btn.dataset.cat);
+ if(open>=5){alert('Maximum 5 open demo trades.');return}
+ balance-=amount;open++;
+ updateUI();
+ const trade={
+  symbol:currentName,
+  direction,
+  amount,
+  payout:Number(document.getElementById('payoutRate').value),
+  id:Date.now()
  };
-});
-
-document.querySelectorAll("#timeframes button").forEach(btn=>{
- btn.onclick=()=>{
-  document.querySelectorAll("#timeframes button")
-   .forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  timeframe=Number(btn.dataset.tf);
-  loadSample();
- };
-});
-
-window.addEventListener("load",()=>{
- initChart();
- showCategory("forex");
-});
+ alert(direction+' demo trade opened for '+currentName);
+ setTimeout(()=>{
+  // Random simulation outcome; not based on actual market prices.
+  const won=Math.random()>=0.5;
+  open--;
+  let result;
+  if(won){
+   const profit=amount*trade.payout/100;
+   balance+=amount+profit;
+   wins++;
+   result='WIN +$'+profit.toFixed(2);
+  }else{
+   losses++;
+   result='LOSS -$'+amount.toFixed(2);
+  }
+  trades.unshift({...trade,result});
+  renderHistory();
+  updateUI();
+ },expiry*1000);
+}
+function renderHistory(){
+ document.getElementById('history').innerHTML=trades.slice(0,20).map(t=>
+ '<tr><td>'+t.symbol+'</td><td style="color:'+(t.direction==='UP'?'#00e6a0':'#ff657b')+'">'+t.direction+'</td><td>$'+t.amount.toFixed(2)+'</td><td>'+t.result+'</td></tr>'
+ ).join('');
+}
+function updateUI(){
+ document.getElementById('balance').innerText=balance.toFixed(2);
+ document.getElementById('openCount').innerText=open;
+ document.getElementById('wins').innerText=wins;
+ document.getElementById('losses').innerText=losses;
+}
+loadChart();
+updatePotential();
 </script>
 </body>
-</html>ctoelecto
+</html>
